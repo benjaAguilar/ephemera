@@ -14,7 +14,12 @@ export function createApiClient(fetchFn: typeof fetch): ApiClient {
       });
 
       if (!res.ok) {
-        throw new ApiError(res.status, 'Error at ApiClient GET');
+        const errRes = await res.json();
+        throw new ApiError(
+          res.status,
+          errRes.message ? errRes.message : 'Error at ApiClient GET',
+          errRes.details,
+        );
       }
 
       return res.json();
@@ -31,7 +36,12 @@ export function createApiClient(fetchFn: typeof fetch): ApiClient {
       });
 
       if (!res.ok) {
-        throw new ApiError(res.status, 'Error at ApiClient POST');
+        const errRes = await res.json();
+        throw new ApiError(
+          res.status,
+          errRes.message ? errRes.message : 'Error at ApiClient POST',
+          errRes.details,
+        );
       }
 
       return res.json();
