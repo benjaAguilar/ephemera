@@ -1,13 +1,18 @@
-import { RegisterSchema } from '@ephemera/schemas';
+import {
+  RegisterSchema,
+  type AuthResponseType,
+  type GetSessionResponseType,
+  type KillSessionResponseType,
+} from '@ephemera/schemas';
 import type { UserService } from '../services/user.service.js';
 import type { Request, Response } from '../types/express.js';
 import { createJWT } from '../utils/jwtUtils.js';
 import { calcExpiration, getAuthenticatedUser, validateData } from '../utils/utils.js';
 
 export interface AuthController {
-  auth(req: Request, res: Response): Promise<void>;
-  killSession(req: Request, res: Response): Promise<void>;
-  session(req: Request, res: Response): Promise<void>;
+  auth(req: Request, res: Response<AuthResponseType>): Promise<void>;
+  killSession(req: Request, res: Response<KillSessionResponseType>): Promise<void>;
+  session(req: Request, res: Response<GetSessionResponseType>): Promise<void>;
 }
 
 export function createAuthController(userService: UserService): AuthController {
