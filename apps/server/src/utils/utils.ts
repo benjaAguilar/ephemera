@@ -1,6 +1,5 @@
-import type { SchemaType } from '@ephemera/schemas';
+import { CurrentUserSchema, type CurrentUserType, type SchemaType } from '@ephemera/schemas';
 import { UnauthorizedError, ValidationError } from './customError.js';
-import type { User } from '../../prisma/generated/prisma/client.js';
 import type { Request } from '../types/express.js';
 
 export function validateData<T extends SchemaType>(schema: T, data: unknown) {
@@ -17,10 +16,10 @@ export function calcExpiration(expiresIn: Date): number {
   return Math.ceil(expiresIn.getTime() - Date.now());
 }
 
-export function getAuthenticatedUser(req: Request): User {
-  const user = req.user;
+export function getAuthenticatedUser(req: Request): CurrentUserType {
+  const res = CurrentUserSchema.safeParse(req.user);
 
-  if (!user) throw new UnauthorizedError('Unauthorized');
+  if (!res.success) throw new UnauthorizedError('Unauthorized');
 
-  return user;
+  return res.data;
 }

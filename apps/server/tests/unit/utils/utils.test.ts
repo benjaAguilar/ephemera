@@ -8,6 +8,8 @@ const req = {
   user: {
     id: 3,
     username: 'morty',
+    expiresIn: new Date(),
+    createdAt: new Date(),
   },
 } as Request;
 
@@ -57,6 +59,18 @@ describe('utils.ts', () => {
     it('should throw UnauthorizedError if req.user is undefined', () => {
       req.user = undefined;
       expect(() => getAuthenticatedUser(req)).toThrow(UnauthorizedError);
+    });
+
+    it('should throw UnauthorizedError if expiresIn is null', () => {
+      const req2 = {
+        user: {
+          id: 3,
+          username: 'morty',
+          expiresIn: null,
+          createdAt: new Date(),
+        },
+      } as Request;
+      expect(() => getAuthenticatedUser(req2)).toThrow(UnauthorizedError);
     });
   });
 });
