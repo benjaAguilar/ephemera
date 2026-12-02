@@ -6,6 +6,7 @@ const VALID = {
   id: 1,
   username: 'luca_ceruti',
   expiresIn: new Date(),
+  createdAt: new Date(),
 };
 
 const INVALID = {
