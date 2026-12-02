@@ -2,7 +2,7 @@ import express from 'express';
 import type { User as PrismaUser } from '../../prisma/generated/prisma/client.js';
 
 export type Request = express.Request;
-export type Response = express.Response;
+export type Response<T = unknown> = express.Response<T>;
 export type Next = express.NextFunction;
 export type Error = express.ErrorRequestHandler;
 
