@@ -1,3 +1,4 @@
+import { api } from '../api';
 import { LoginForm } from '../components/auth/LoginForm';
 
 export function Hero() {
@@ -11,7 +12,7 @@ export function Hero() {
         deleted.
       </p>
       <q>Nothing in Ephemera is meant to outlive its purpose...</q>
-      <LoginForm />
+      <LoginForm authApi={api.auth} />
     </section>
   );
 }
