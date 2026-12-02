@@ -1,18 +1,18 @@
-import type { CurrentUserType, RegisterType } from '@ephemera/schemas';
+import type { AuthResponseType, GetSessionResponseType, RegisterType } from '@ephemera/schemas';
 import type { ApiClient } from './client';
 import { ApiError } from '../utils/customError';
 
 export interface AuthApi {
-  getCurrentUser(): Promise<CurrentUserType | null>;
-  createUser(username: string, ttl: RegisterType['ttl']): Promise<void>;
+  getCurrentUser(): Promise<GetSessionResponseType['user'] | null>;
+  createUser(username: string, ttl: RegisterType['ttl']): Promise<AuthResponseType>;
 }
 
 export function createAuthApi(api: ApiClient): AuthApi {
   return {
     async getCurrentUser() {
       try {
-        const user = await api.get<CurrentUserType>('/api/auth/session');
-        return user;
+        const res = await api.get<GetSessionResponseType>('/api/auth/session');
+        return res.user;
       } catch (error) {
         if (error instanceof ApiError && error.statusCode === 401) {
           return null;
@@ -23,7 +23,7 @@ export function createAuthApi(api: ApiClient): AuthApi {
     },
 
     async createUser(username, ttl) {
-      await api.post('/api/auth', { username, ttl });
+      return await api.post<AuthResponseType>('/api/auth', { username, ttl });
     },
   };
 }
